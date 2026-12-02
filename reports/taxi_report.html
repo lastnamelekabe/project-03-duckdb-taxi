@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>NYC Taxi Jan 2024 Report</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 20px; color: #1e293b; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 20px 0; }
+  .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+  .card h3 { margin: 0; font-size: 13px; color: #64748b; }
+  .card p { margin: 8px 0 0; font-size: 24px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
+  th { background: #f1f5f9; }
+</style>
+</head>
+<body>
+  <h1>NYC Yellow Taxi Trip Analysis (Jan 2024)</h1>
+  <p>Generated with DuckDB in-process columnar SQL (~3M Parquet rows)</p>
+  <div class="grid">
+    <div class="card"><h3>Valid Trips</h3><p>2,869,714</p></div>
+    <div class="card"><h3>Total Revenue</h3><p>$78.48M</p></div>
+    <div class="card"><h3>Avg Distance</h3><p>3.73 mi</p></div>
+    <div class="card"><h3>Avg Base Fare</h3><p>$18.5</p></div>
+  </div>
+  <h2>Hourly Demand & Fare Breakdown</h2>
+  <table>
+    <thead><tr><th>Hour</th><th>Trips</th><th>Volume</th><th>Avg Fare</th><th>Avg Tip %</th></tr></thead>
+    <tbody><tr><td>00:00</td><td>75,241</td><td><div style="background:#2563eb;height:14px;width:65px;border-radius:3px"></div></td><td>$19.70</td><td>20.0%</td></tr><tr><td>01:00</td><td>50,481</td><td><div style="background:#2563eb;height:14px;width:44px;border-radius:3px"></div></td><td>$17.74</td><td>19.9%</td></tr><tr><td>02:00</td><td>34,961</td><td><div style="background:#2563eb;height:14px;width:30px;border-radius:3px"></div></td><td>$16.63</td><td>20.2%</td></tr><tr><td>03:00</td><td>22,942</td><td><div style="background:#2563eb;height:14px;width:20px;border-radius:3px"></div></td><td>$18.54</td><td>36.8%</td></tr><tr><td>04:00</td><td>15,276</td><td><div style="background:#2563eb;height:14px;width:13px;border-radius:3px"></div></td><td>$23.45</td><td>17.0%</td></tr><tr><td>05:00</td><td>17,494</td><td><div style="background:#2563eb;height:14px;width:15px;border-radius:3px"></div></td><td>$27.50</td><td>16.7%</td></tr><tr><td>06:00</td><td>39,415</td><td><div style="background:#2563eb;height:14px;width:34px;border-radius:3px"></div></td><td>$22.03</td><td>17.2%</td></tr><tr><td>07:00</td><td>80,858</td><td><div style="background:#2563eb;height:14px;width:70px;border-radius:3px"></div></td><td>$18.77</td><td>19.2%</td></tr><tr><td>08:00</td><td>113,484</td><td><div style="background:#2563eb;height:14px;width:99px;border-radius:3px"></div></td><td>$17.84</td><td>32.2%</td></tr><tr><td>09:00</td><td>125,600</td><td><div style="background:#2563eb;height:14px;width:109px;border-radius:3px"></div></td><td>$17.96</td><td>20.0%</td></tr><tr><td>10:00</td><td>135,408</td><td><div style="background:#2563eb;height:14px;width:118px;border-radius:3px"></div></td><td>$18.08</td><td>19.9%</td></tr><tr><td>11:00</td><td>146,732</td><td><div style="background:#2563eb;height:14px;width:128px;border-radius:3px"></div></td><td>$17.63</td><td>19.8%</td></tr><tr><td>12:00</td><td>159,896</td><td><div style="background:#2563eb;height:14px;width:139px;border-radius:3px"></div></td><td>$17.81</td><td>19.7%</td></tr><tr><td>13:00</td><td>165,334</td><td><div style="background:#2563eb;height:14px;width:144px;border-radius:3px"></div></td><td>$18.43</td><td>19.8%</td></tr><tr><td>14:00</td><td>178,011</td><td><div style="background:#2563eb;height:14px;width:155px;border-radius:3px"></div></td><td>$19.28</td><td>19.8%</td></tr><tr><td>15:00</td><td>183,980</td><td><div style="background:#2563eb;height:14px;width:160px;border-radius:3px"></div></td><td>$19.12</td><td>19.8%</td></tr><tr><td>16:00</td><td>184,956</td><td><div style="background:#2563eb;height:14px;width:161px;border-radius:3px"></div></td><td>$19.46</td><td>21.8%</td></tr><tr><td>17:00</td><td>200,289</td><td><div style="background:#2563eb;height:14px;width:174px;border-radius:3px"></div></td><td>$18.13</td><td>22.3%</td></tr><tr><td>18:00</td><td>206,266</td><td><div style="background:#2563eb;height:14px;width:180px;border-radius:3px"></div></td><td>$17.02</td><td>22.8%</td></tr><tr><td>19:00</td><td>178,791</td><td><div style="background:#2563eb;height:14px;width:156px;border-radius:3px"></div></td><td>$17.64</td><td>22.9%</td></tr><tr><td>20:00</td><td>155,544</td><td><div style="background:#2563eb;height:14px;width:135px;border-radius:3px"></div></td><td>$18.05</td><td>22.2%</td></tr><tr><td>21:00</td><td>155,895</td><td><div style="background:#2563eb;height:14px;width:136px;border-radius:3px"></div></td><td>$18.31</td><td>21.9%</td></tr><tr><td>22:00</td><td>138,232</td><td><div style="background:#2563eb;height:14px;width:120px;border-radius:3px"></div></td><td>$19.11</td><td>21.3%</td></tr><tr><td>23:00</td><td>104,628</td><td><div style="background:#2563eb;height:14px;width:91px;border-radius:3px"></div></td><td>$20.25</td><td>20.4%</td></tr></tbody>
+  </table>
+</body>
+</html>
